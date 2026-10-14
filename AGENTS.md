@@ -34,11 +34,11 @@ The `use()` function in `lua/utils.lua`, which does `require('configs.' .. modul
 
 If `vim.g.minimal_config` is set only the most important plugins will get loaded for a faster startup time.
 
-### Plugin config files
+### Plugin Config Files
 
 When adding a new config, please follow the pattern of plugin configs in `./lua/configs/`.
 
-If a plugin only has one dependency, just use a string instaed of a table with one string:
+If a plugin only has one dependency, just use a string instead of a table with one string:
 
 ```lua
 return {
@@ -47,18 +47,20 @@ return {
 }
 ```
 
-## Lazy loading
+When adding new keybindings, check to see if they conflict with any existing ones. Try to find mnemonic keymaps that don't conflict, or ask me what bindings I want if you can't find any.
+
+## Lazy Loading
 
 I try to lazy load as many plugins as possible. See `nvim -c 'help lazy.nvim.txt'` for more info on lazy.nvim and lazy loading.
 
-## Treesitter
+## Tree-sitter
 
-- Custom textobjects in `lua/configs/treesitter/textobjects.lua`
-- List of treesitter parsers in `lua/configs/treesitter/parsers.lua`
+- Custom text objects in `lua/configs/treesitter/textobjects.lua`
+- List of tree-sitter parsers in `lua/configs/treesitter/parsers.lua`
 
 ## Formatting
 
-Please auto-format any modified lua file with [EmmyLuaCodeStyle](https://luals.github.io/wiki/formatter/).
+Please auto-format any modified Lua file with [EmmyLuaCodeStyle](https://luals.github.io/wiki/formatter/).
 
 ## References
 
