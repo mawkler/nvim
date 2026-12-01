@@ -33,6 +33,9 @@ return {
     local formatters = {
       markdown = { 'rumdl', 'mdsf' },
       json = { 'prettierd', lsp_format = 'never' },
+      nix = { 'statix' },
+      -- postgres-language-server's formatting conflicts with sqlfluff
+      sql = { 'sqlfluff', lsp_format = 'never' },
       ['_'] = { lsp_format = 'first' },
       ['*'] = { 'trim_whitespace', 'trim_newlines', 'keep-sorted' },
     }
@@ -50,6 +53,11 @@ return {
       formatters = {
         mdsf = {
           args = { 'format', '--cache', '$FILENAME' },
+        },
+        statix = {
+          command = 'statix',
+          args = { 'fix', '$FILENAME' },
+          stdin = false,
         },
       },
     })

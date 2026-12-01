@@ -51,6 +51,7 @@
             shfmt
             rumdl
             kdlfmt
+            sqlfluff
 
             # Linters
             vacuum-go
