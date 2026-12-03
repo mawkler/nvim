@@ -164,7 +164,11 @@ return {
       jsonls = {
         settings = {
           json = {
-            schemas = require('schemastore').json.schemas(),
+            schemas = vim.list_extend({
+              -- jsonls only allows trailing commas in jsonc if the schema does.
+              -- shortcut: only *.jsonc, add other jsonc files' patterns if they warn
+              { fileMatch = { '*.jsonc' }, schema = { allowTrailingCommas = true } },
+            }, require('schemastore').json.schemas()),
             validate = { enable = true },
           },
         },
