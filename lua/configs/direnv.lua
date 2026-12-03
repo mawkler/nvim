@@ -8,6 +8,7 @@ return {
 
     direnv.setup {
       autoload_direnv = true,
+      auto_restart_lsp = true, -- Servers started before direnv loaded keep the old env
       statusline = {
         enabled = true,
         icon = '',
