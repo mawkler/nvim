@@ -23,11 +23,10 @@
             bash-language-server
             fish-lsp
             gopls
+            harper
             just-lsp
             kdePackages.qtdeclarative # qmlls
-            languagetool
             lemminx
-            ltex-ls-plus
             lua-language-server
             nil
             nixd

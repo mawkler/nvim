@@ -80,7 +80,6 @@ local extra_plugins = {
   use 'typescript',           -- TypeScript error formatting
   use 'tsc',                  -- TypeScript type checking
   use 'namu',                 -- LSP symbol navigator
-  use 'ltex',                 -- LTeX utils
   use 'colorful-menu',        -- Better autocompletion colors
   use 'lazydev',              -- Neovim-aware lua-ls config
   use 'outline',              -- Code outline sidebar

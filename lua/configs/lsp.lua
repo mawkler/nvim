@@ -185,7 +185,7 @@ return {
       -- Typos --
       typos_lsp = {
         on_attach = function(client, _)
-          -- Disabled for Markdown, use LTeX instead
+          -- Disabled for Markdown, use Harper instead
           local disabled_filetypes = vim.iter({ 'markdown', 'NvimTree', 'help' })
           if disabled_filetypes:find(vim.bo.filetype) ~= nil then
             -- Force-shutdown seems to be necessary for some reason
@@ -211,17 +211,9 @@ return {
           }
         },
       },
-      ltex_plus = {
-        settings = {
-          ltex = {
-            language = 'auto',
-            diagnosticSeverity = 'hint',
-            sentenceCacheSize = 2000,
-            additionalRules = {
-              motherTongue = 'sv',
-            },
-          },
-        },
+      -- Harper --
+      harper_ls = {
+        filetypes = { 'markdown', 'text' },
       },
       roc_ls = {},
       fish_lsp = {},
@@ -311,6 +303,14 @@ return {
 
       lsp.enable({ 'nixd', 'nil_ls' })
     end
+
+    -- Toggle Harper
+    vim.keymap.set('n', '<leader>ls', function()
+      local enable = not lsp.is_enabled('harper_ls')
+      lsp.enable('harper_ls', enable)
+
+      vim.notify('Harper ' .. (enable and 'enabled' or 'disabled'))
+    end, { desc = 'Toggle Harper grammar checker' })
 
     -------------
     -- Keymaps --
