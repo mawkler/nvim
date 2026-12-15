@@ -48,7 +48,6 @@ return {
       },
       panel = {
         keys = {
-          close = '<C-c>',
           toggle_panel = '`',
           focus_panel = '~',
         },
@@ -56,16 +55,10 @@ return {
     },
     merge = {
       keys = {
-        close = '<C-c>',
         toggle_panel = '`',
         focus_panel = '~',
         next_conflict = next_hunk,
         prev_conflict = prev_hunk,
-      },
-    },
-    folder = {
-      keys = {
-        close = '<C-c>',
       },
     },
     ui = {

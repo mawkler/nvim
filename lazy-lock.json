@@ -20,7 +20,7 @@
   "csvview.nvim": { "branch": "main", "commit": "f61cdcd2053f23df2620cc4f2c6b15bcd19725fa" },
   "demicolon.nvim": { "branch": "main", "commit": "2ecc6486f1fd538ff3da48136df85ab0c776cc3b" },
   "dial.nvim": { "branch": "master", "commit": "f2634758455cfa52a8acea6f142dcd6271a1bf57" },
-  "diffbandit.nvim": { "branch": "main", "commit": "d411668d6bd6b4b0087ada4f0f407d527c0a04cc" },
+  "diffbandit.nvim": { "branch": "main", "commit": "c3b3818583605a1f01a4648e6d9bdaa6a7b6dda9" },
   "direnv.nvim": { "branch": "main", "commit": "9258f9f10c4c729d8296fce0e3ecb12543daad06" },
   "dressing.nvim": { "branch": "master", "commit": "2d7c2db2507fa3c4956142ee607431ddb2828639" },
   "dropbar.nvim": { "branch": "master", "commit": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5" },
