@@ -6,24 +6,20 @@ local prev_hunk = '[g'
 
 return {
   'CoreyKaylor/diffbandit.nvim',
-  cmd = {
-    'DiffBandit',
-    'DiffBanditBuffers',
-    'DiffBanditFolderDiff',
-    'DiffBanditGit',
-    'DiffBanditGitCurrent',
-    'DiffBanditCommitPanel',
-    'DiffBanditGitMenu',
-    'DiffBanditGitLog',
-    'DiffBanditGitCommit',
-    'DiffBanditGitCompare',
-    'DiffBanditGitCheckout',
-    'DiffBanditMerge',
-  },
+  build = ':DiffBandit native install',
+  cmd = { 'DiffBandit', 'DiffBanditLaunch' },
   keys = {
-    { '<leader>gd',  '<cmd>DiffBanditGit<CR>' },
-    { '<leader>gH',  '<cmd>DiffBanditGitLog<CR>' },
-    { '<leader>gfH', '<cmd>DiffBanditGitLog %<CR>' },
+    { '<leader>gd', '<cmd>DiffBandit git<CR>',     desc = 'DiffBandit: current change' },
+    { '<leader>g-', '<cmd>DiffBandit show @-<CR>', desc = 'DiffBandit: previous change' },
+    { '<leader>gH', '<cmd>DiffBandit log<CR>',     desc = 'DiffBandit: log' },
+    { '<leader>gD', ':DiffBandit compare ',        desc = 'DiffBandit: compare two revisions' },
+    {
+      '<leader>gfh',
+      function()
+        vim.cmd.DiffBandit({ args = { 'log', vim.fn.expand('%') } })
+      end,
+      desc = "DiffBandit: current file's history"
+    },
   },
   opts = {
     navigation = {
