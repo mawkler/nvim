@@ -96,6 +96,7 @@ local extra_plugins = {
   use 'catppuccin',           -- Colorscheme
   use 'capslock',             -- Virtual CapsLock
   use 'jj-diffconflicts',     -- JJ conflicts tool
+  use 'jjui',                 -- jjui in a floating terminal
   use 'vim-textobj',          -- Custom text objects
   use 'vimtex',               -- LaTeX utilities
   use 'markview',             -- Improved Markdown rendering
