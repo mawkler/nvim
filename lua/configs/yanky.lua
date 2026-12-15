@@ -25,6 +25,8 @@ return {
   init = function()
     local map = require('utils').map
     local remap = { remap = true }
+    -- Silent mappings don't redraw the command-line until the next key press
+    local remap_cmdline = { remap = true, silent = false }
 
     map('n', 'dp',      'yyp',             remap)
     map('n', 'cy',      '"+y',             remap)
@@ -34,8 +36,8 @@ return {
     map('s', '<M-S-p>', '<C-r>+',          remap)
     map('n', 'cP',      '"+P',             remap)
     map('n', 'Y',       'y$',              remap)
-    map('!', '<M-p>',   '<C-r><C-o>"',     remap)
-    map('!', '<M-S-p>', '<C-r><C-o>+',     remap)
+    map('!', '<M-p>',   '<C-r><C-o>"',     remap_cmdline)
+    map('!', '<M-S-p>', '<C-r><C-o>+',     remap_cmdline)
     map('s', '<M-p>',   '<C-g>pgv<C-g>',   remap)
     map('s', '<M-S-p>', '<C-g>"+pgv<C-g>', remap)
   end,

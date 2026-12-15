@@ -25,7 +25,7 @@ map('x',          '<C-s>',  '<Esc>:silent w<CR>gv')
 map('x',          'v',      '$h')
 map('n',          '<BS>',   'X')
 map('n',          '<M-BS>', 'db')
-map({ 'i', 'c' }, '<M-BS>', '<C-w>')
+map({ 'i', 'c' }, '<M-BS>', '<C-w>',                 { silent = false }) -- Silent doesn't redraw the cmdline
 map('!',          '<C-f>',  '<Right>')
 map('!',          '<M-f>',  '<C-Right>')
 map('!',          '<C-b>',  '<Left>')
