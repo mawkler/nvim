@@ -28,6 +28,8 @@ return {
   opts = {
     navigation = {
       close_key = '<C-c>',
+      -- Open files with `gf` in a tab that closes once it's left
+      open_file_cmd = [[tabedit +doautocmd\ User\ DiffBanditTempTab]],
       hunk_keys = {
         next = next_hunk,
         prev = prev_hunk,
@@ -77,6 +79,27 @@ return {
         -- Use the colorscheme's diff colors even if they're subtle
         min_background_delta = 0,
       },
-    }
+    },
   },
+  config = function(_, opts)
+    require('diffbandit').setup(opts)
+
+    vim.api.nvim_create_autocmd('User', {
+      pattern = 'DiffBanditTempTab',
+      callback = function()
+        local tab = vim.api.nvim_get_current_tabpage()
+        vim.api.nvim_create_autocmd('TabLeave', {
+          once = true,
+          callback = function()
+            -- Closing a tab inside TabLeave isn't allowed, so defer it
+            vim.schedule(function()
+              if vim.api.nvim_tabpage_is_valid(tab) then
+                vim.cmd.tabclose(vim.api.nvim_tabpage_get_number(tab))
+              end
+            end)
+          end,
+        })
+      end,
+    })
+  end,
 }
