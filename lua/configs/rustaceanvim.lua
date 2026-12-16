@@ -13,6 +13,9 @@ return {
       assist = {
         preferSelf = true,
       },
+      references = {
+        excludeImports = true,
+      },
       workspace = {
         symbol = {
           search = {
