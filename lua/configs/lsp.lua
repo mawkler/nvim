@@ -315,6 +315,57 @@ return {
     -------------
     -- Keymaps --
     -------------
+    --- Telescope's generic sorter, but ranking Rust tests (in a `tests`/`benches` directory, or under an attribute
+    --- like `#[test]` or `#[cfg(test)]`) below everything else
+    local function tests_last_sorter(opts)
+      local files = {} ---@type table<string, { root: TSNode, source: string }>
+
+      local function is_test(filename, row, col)
+        if not filename:match('%.rs$') then return false end
+        if filename:match('/tests/') or filename:match('/benches/') or filename:match('/tests%.rs$') then
+          return true
+        end
+
+        local file = files[filename]
+        if not file then
+          local bufnr = vim.fn.bufnr(filename)
+          local lines = api.nvim_buf_is_loaded(bufnr) and api.nvim_buf_get_lines(bufnr, 0, -1, false)
+              or vim.fn.readfile(filename)
+          local source = table.concat(lines, '\n')
+          file = { root = vim.treesitter.get_string_parser(source, 'rust'):parse()[1]:root(), source = source }
+          files[filename] = file
+        end
+
+        local node = file.root:named_descendant_for_range(row, col, row, col)
+        while node do
+          -- Attributes are the preceding siblings of the item they're on
+          local sibling = node:prev_named_sibling()
+          while sibling and (sibling:type() == 'attribute_item' or sibling:type():match('comment$')) do
+            -- shortcut: substring match also hits e.g. `#[cfg(feature = "latest")]`, tighten it if that bites
+            if sibling:type() == 'attribute_item'
+                and vim.treesitter.get_node_text(sibling, file.source):match('test') then
+              return true
+            end
+            sibling = sibling:prev_named_sibling()
+          end
+          node = node:parent()
+        end
+        return false
+      end
+
+      local sorter = require('telescope.config').values.generic_sorter(opts)
+      local score = sorter.scoring_function
+      sorter.scoring_function = function(self, prompt, line, entry, ...)
+        local result = score(self, prompt, line, entry, ...)
+        -- Scores are at most 1 (lower is better) and -1 means filtered out
+        if result >= 0 and is_test(entry.filename, entry.lnum - 1, entry.col - 1) then
+          return result + 1
+        end
+        return result
+      end
+      return sorter
+    end
+
     ---@param picker "references" | "incoming_calls"
     ---@param jump_type? "tab" | "tab drop" | "split" | "vsplit" | "never"
     local function lsp_references(picker, jump_type)
@@ -322,6 +373,7 @@ return {
         utils.clear_lsp_references()
 
         local opts = { include_declaration = false, jump_type = jump_type }
+        opts.sorter = tests_last_sorter(opts)
         require('telescope.builtin')['lsp_' .. picker](opts)
 
         local document_highlight = 'textDocument/documentHighlight'
