@@ -25,6 +25,7 @@ opt.sessionoptions:remove('buffers') -- Don't include hidden buffers in sessions
 -- Don't echo progess messages (leave that to fidget.nvim)
 vim.opt.messagesopt:remove { 'progress:c' }
 vim.opt.messagesopt:append { 'progress:' }
+vim.opt.messagesopt:append { 'timeout:5000', 'maxheight:50' }
 
 -- Windows --
 local opacity = vim.g.neovide and 40 or 18
@@ -147,15 +148,11 @@ require('vim._core.ui2').enable({
       wmsg = 'msg',
       typed_cmd = 'cmd',
     },
-    cmd = {
-      height = 0.5,
-    },
     dialog = {
       height = 0.5,
     },
     msg = {
       height = 0.3,
-      timeout = 5000,
     },
     pager = {
       height = 0.5,
