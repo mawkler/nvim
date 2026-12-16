@@ -20,6 +20,27 @@ return {
       },
     })
 
+    -- barbar runs `:redrawtabline` on every tabline change, which flushes the
+    -- screen immediately, even in the middle of other plugins' window/tab
+    -- changes. That shows half-built layouts, e.g. flickering when moving
+    -- between commits in DiffBandit's log. Setting 'tabline' already redraws it
+    -- on the next screen update, so only force it where the screen isn't
+    -- updated: buffer-pick mode, which blocks on `getchar()`, and command-line
+    -- mode. Remove once this is fixed upstream in barbar.nvim.
+    local render = require('barbar.ui.render')
+    local barbar_state = require('barbar.state')
+    local last_tabline
+    render.set_tabline = function(tabline)
+      tabline = tabline or ''
+      if tabline ~= last_tabline then
+        last_tabline = tabline
+        vim.o.tabline = tabline
+        if barbar_state.is_picking_buffer or vim.api.nvim_get_mode().mode:sub(1, 1) == 'c' then
+          vim.cmd.redrawtabline()
+        end
+      end
+    end
+
     vim.api.nvim_create_user_command('BufferCloseAllButVisibleOrPinned', function()
       local bdelete = require('barbar.bbye').bdelete
       local buffer = require('barbar.buffer')
