@@ -323,12 +323,59 @@ table.insert(active_right, {
   truncate_hide = true
 })
 
--- Git branch
+-- jj change ID of the working copy. It's fetched asynchronously and cached
+-- since jj is too slow to run on each redraw.
+local jj_change = nil
+
+local function update_jj_change()
+  -- pcall since jj might not be installed
+  pcall(vim.system, {
+    'jj', 'log', '--ignore-working-copy', '--no-graph', '--color=never',
+    '--revisions', '@',
+    '--template', 'change_id.shortest(7).prefix() ++ "\\n" ++ change_id.shortest(7).rest()',
+  }, { text = true }, function(result)
+    if result.code == 0 then
+      local prefix, rest = result.stdout:match('^(.-)\n(.*)$')
+      jj_change = { prefix = prefix, rest = rest }
+    else
+      jj_change = nil -- Not a jj repo
+    end
+    vim.schedule(function() vim.cmd.redrawstatus() end)
+  end)
+end
+
+vim.api.nvim_create_autocmd({ 'BufEnter', 'FocusGained', 'DirChanged', 'ShellCmdPost' }, {
+  group = vim.api.nvim_create_augroup('StatuslineJj', {}),
+  callback = update_jj_change,
+})
+
+table.insert(active_right, {
+  provider = function() return jj_change and jj_change.prefix or '' end,
+  hl = { fg = 'jj_change_prefix', style = 'bold' },
+  icon = {
+    str = '󱗆 ',
+    hl = { fg = 'jj_icon' },
+  },
+  truncate_hide = true,
+  priority = 2,
+})
+
+table.insert(active_right, {
+  provider = function() return jj_change and jj_change.rest or '' end,
+  hl = { fg = 'jj_change_rest' },
+  right_sep = ' ',
+  truncate_hide = true,
+  priority = 2,
+})
+
+-- Git branch (fallback for non-jj repos)
 table.insert(active_right, {
   use_default_icon = false,
   provider = 'git_branch',
   right_sep = ' ',
-  enabled = 'git_info_exists',
+  enabled = function()
+    return jj_change == nil and require('feline.providers.git').git_info_exists()
+  end,
   icon = {
     str = '  ',
     hl = { fg = '#f34f29' },
@@ -451,6 +498,9 @@ table.insert(active_right, {
 -- git_add:      git add color
 -- git_change:   git change color
 -- git_remove:   git remove color
+-- jj_icon:          jj icon color
+-- jj_change_prefix: jj change ID unique prefix color
+-- jj_change_rest:   jj change ID rest color
 -- shell_mode:   shell mode color
 -- enter_mode:   enter mode color
 -- more_mode:    more mode color
