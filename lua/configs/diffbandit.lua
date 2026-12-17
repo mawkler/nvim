@@ -24,6 +24,7 @@ return {
   opts = {
     navigation = {
       close_key = '<C-c>',
+      confirm_file_boundary = false,
       -- Open files with `gf` in a tab that closes once it's left
       open_file_cmd = [[tabedit +doautocmd\ User\ DiffBanditTempTab]],
       hunk_keys = {
@@ -72,15 +73,6 @@ return {
   },
   config = function(_, opts)
     require('diffbandit').setup(opts)
-
-    -- Jumping past the last/first hunk goes straight to the next/previous
-    -- changed file, instead of notifying and waiting for a second jump
-    local Session = require('diffbandit.session')
-    local confirm_file_boundary = Session.confirm_file_boundary
-    function Session:confirm_file_boundary(direction)
-      self.pending_file_boundary = { direction = direction, file_index = self.file_queue_index or 1 }
-      return confirm_file_boundary(self, direction)
-    end
 
     vim.api.nvim_create_autocmd('User', {
       pattern = 'DiffBanditTempTab',
