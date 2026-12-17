@@ -16,7 +16,10 @@ return {
     {
       '<leader>gfh',
       function()
-        vim.cmd.DiffBandit({ args = { 'log', vim.fn.expand('%') } })
+        local file = vim.api.nvim_buf_get_name(0)
+        local root = vim.fs.root(0, { '.jj', '.git' })
+        local path = root and vim.fs.relpath(root, file) or file
+        vim.cmd.DiffBandit({ args = { 'log', path } })
       end,
       desc = "DiffBandit: current file's history"
     },
