@@ -64,6 +64,7 @@ return {
           'az', -- Remapped to aZ
           'iN', -- Disabled
           'aN', -- Disabled
+          'Q',  -- Disabled
         },
       },
     })
