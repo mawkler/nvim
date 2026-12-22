@@ -11,12 +11,7 @@ return {
     end
 
     local function rust_formatter(inside, _)
-      local function starts_with(str, substr)
-        return string.sub(str, 1, 1) == substr
-      end
-
-      local prefix = starts_with(inside, '&') and '' or '&'
-      return ('dbg!(%s%s);'):format(prefix, inside)
+      return ('println!("{:?}", %s);'):format(inside)
     end
 
     local function elixir_formatter(inside, variable)
