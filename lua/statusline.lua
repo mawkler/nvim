@@ -358,6 +358,7 @@ table.insert(active_right, {
   },
   truncate_hide = true,
   priority = 2,
+  left_sep = ' ',
 })
 
 table.insert(active_right, {
