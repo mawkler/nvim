@@ -14,10 +14,10 @@ return {
     vim.o.foldlevel = 99
     vim.o.foldlevelstart = -1
 
-    vim.opt.fillchars:append({ foldclose = '' })
-    vim.opt.fillchars:append({ foldopen = ' ' })
-    vim.opt.fillchars:append({ fold = ' ' })
-    vim.opt.fillchars:append({ foldsep = ' ' })
+    vim.opt.fillchars:append('foldclose:')
+    vim.opt.fillchars:append('foldopen: ')
+    vim.opt.fillchars:append('fold: ')
+    vim.opt.fillchars:append('foldsep: ')
 
     map('n', 'zR', ufo.openAllFolds,         'Open all folds')
     map('n', 'zr', ufo.openFoldsExceptKinds, 'Open all folds (except ignored)')
