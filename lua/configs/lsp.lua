@@ -214,6 +214,13 @@ return {
       -- Harper --
       harper_ls = {
         filetypes = { 'markdown', 'text' },
+        settings = {
+          ['harper-ls'] = {
+            linters = {
+              UseTitleCase = false,
+            },
+          },
+        },
       },
       roc_ls = {},
       fish_lsp = {},
