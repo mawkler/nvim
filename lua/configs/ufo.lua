@@ -8,7 +8,17 @@ return {
   dependencies = 'kevinhwang91/promise-async',
   config = function()
     local ufo = require('ufo')
+    local ufo_utils = require('ufo.utils')
     local map = require('utils').map
+
+    -- ufo skips windows with diff/marker folds. Also skip windows where
+    -- DiffBandit manages its own manual folds, otherwise ufo overrides them
+    local is_diff_or_marker_fold = ufo_utils.isDiffOrMarkerFold
+    ---@diagnostic disable-next-line: duplicate-set-field
+    function ufo_utils.isDiffOrMarkerFold(winid)
+      return vim.w[winid].diffbandit_fold_ranges ~= nil
+          or is_diff_or_marker_fold(winid)
+    end
 
     vim.o.foldcolumn = 'auto'
     vim.o.foldlevel = 99

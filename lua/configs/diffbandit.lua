@@ -72,6 +72,11 @@ return {
         -- Use the colorscheme's diff colors even if they're subtle
         min_background_delta = 0,
       },
+      fold = {
+        enabled = true,
+        context = 1,
+        toggle_key = 'zf',
+      },
     },
   },
   config = function(_, opts)
