@@ -3,7 +3,6 @@
 ----------------
 return {
   'nvim-treesitter/nvim-treesitter',
-  dependencies = 'RRethy/nvim-treesitter-endwise',
   build = ':TSUpdate',
   lazy = false,
   enabled = not vim.g.vscode,
