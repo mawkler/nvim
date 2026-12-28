@@ -225,7 +225,7 @@ return {
       roc_ls = {},
       fish_lsp = {},
       just = {},
-      taplo = {},
+      tombi = {},
     }
 
     -- Doesn't exist in Mason yet
